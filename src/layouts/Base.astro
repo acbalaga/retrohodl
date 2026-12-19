@@ -4,14 +4,27 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/crt.css";
 import "../styles/components.css";
+import "../styles/tools.css";
 
 interface Props {
   noindex?: boolean;
   /** id of the element the skip link jumps to; omit for no skip link */
   skipTo?: string;
   skipLabel?: string;
+  title?: string;
+  description?: string;
+  /** path with leading and trailing slash, e.g. "/calculator/" */
+  path?: string;
 }
-const { noindex = false, skipTo, skipLabel = "Skip to calculator" } = Astro.props;
+const {
+  noindex = false,
+  skipTo,
+  skipLabel = "Skip to calculator",
+  title = "RetroHODL | Hindsight crypto tools",
+  description = "Small hindsight tools for crypto: what a past buy is worth today, and calculators for DCA, break-even and drawdown. No sign-up, no tracking of your inputs.",
+  path = "/",
+} = Astro.props;
+const canonical = `https://retrohodl.xyz${path}`;
 ---
 
 <!doctype html>
@@ -19,9 +32,9 @@ const { noindex = false, skipTo, skipLabel = "Skip to calculator" } = Astro.prop
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RetroHODL | DCA, Break-even and Drawdown Calculator</title>
-    <meta name="description" content="Work out DCA cost basis, break-even price after fees, and drawdown recovery. Runs in your browser on the numbers you enter. No sign-up, no tracking." />
-    <link rel="canonical" href="https://retrohodl.xyz/" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0B0D0A" />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow" />}
@@ -30,9 +43,9 @@ const { noindex = false, skipTo, skipLabel = "Skip to calculator" } = Astro.prop
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RetroHODL" />
-    <meta property="og:url" content="https://retrohodl.xyz/" />
-    <meta property="og:title" content="RetroHODL | DCA, Break-even and Drawdown Calculator" />
-    <meta property="og:description" content="Plain arithmetic on your own numbers. DCA cost basis, break-even after fees, drawdown recovery. Runs in your browser." />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content="https://retrohodl.xyz/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

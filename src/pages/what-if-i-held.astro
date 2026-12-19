@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatIfPanel from "../components/WhatIfPanel.astro";
+---
+
+<Base
+  skipTo="main"
+  skipLabel="Skip to the tool"
+  path="/what-if-i-held/"
+  title="What If I Held | RetroHODL"
+  description="Pick a coin, a buy date and an amount. See what the position is worth today, the multiple, the peak and the worst drawdown. Daily USD closes."
+>
+  <Header current="what-if" />
+  <main id="main" class="container" tabindex="-1">
+    <noscript><p class="noscript">This tool needs JavaScript to draw the result. Nothing you pick is sent anywhere.</p></noscript>
+    <WhatIfPanel />
+  </main>
+  <Footer variant="data" />
+  <script>
+    import "../scripts/whatif-ui.ts";
+  </script>
+</Base>

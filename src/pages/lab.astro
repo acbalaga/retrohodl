@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SHIPPED } from "../lib/lab";
+---
+
+<Base path="/lab/" skipTo="main" skipLabel="Skip to content" title="Lab | RetroHODL" description="Small hindsight experiments on daily crypto closes.">
+  <Header current="lab" wordmarkIsH1={false} />
+  <main id="main" class="container" tabindex="-1">
+    <div class="panel-head">
+      <h1 class="panel-title glow">Lab</h1>
+      <p class="panel-intro">Small experiments on the same daily closes. Each one ships on its own.</p>
+    </div>
+    {SHIPPED.length === 0 ? (
+      <p class="result-empty">Nothing here yet. The first experiment is not live.</p>
+    ) : (
+      <ul class="tool-list">
+        {SHIPPED.map((e) => (
+          <li class="card"><a class="tool-link" href={e.href}>{e.title}</a><p>{e.blurb}</p></li>
+        ))}
+      </ul>
+    )}
+  </main>
+  <Footer variant="data" />
+  <script>
+    import { initCrtToggle } from "../scripts/toolbar";
+    initCrtToggle();
+  </script>
+</Base>
