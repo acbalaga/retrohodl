@@ -1,0 +1,12 @@
+{
+  "name": "retrohodl-price-cron",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Runs once a day at 01:20 UTC, after the 00:00 UTC daily candle has closed.
+  "triggers": { "crons": ["20 1 * * *"] },
+  "kv_namespaces": [
+    // Replace the id with the namespace id from `wrangler kv namespace create PRICES_KV`.
+    // The Pages project binds the same namespace as PRICES_KV.
+    { "binding": "PRICES_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ]
+}

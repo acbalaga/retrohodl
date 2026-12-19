@@ -2,26 +2,33 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Tabs from "../components/Tabs.astro";
-import Toolbar from "../components/Toolbar.astro";
-import DcaPanel from "../components/DcaPanel.astro";
-import BreakEvenPanel from "../components/BreakEvenPanel.astro";
-import DrawdownPanel from "../components/DrawdownPanel.astro";
+import { SHIPPED } from "../lib/lab";
 ---
 
-<Base skipTo="calculator">
-  <Header />
-  <main id="calculator" class="container" tabindex="-1">
-    <noscript><p class="noscript">These calculators need JavaScript. Nothing you type is sent anywhere.</p></noscript>
-    <Toolbar />
-    <Tabs>
-      <div slot="dca"><DcaPanel /></div>
-      <div slot="be"><BreakEvenPanel /></div>
-      <div slot="dd"><DrawdownPanel /></div>
-    </Tabs>
+<Base skipTo="main" skipLabel="Skip to the tools">
+  <Header current="hub" />
+  <main id="main" class="container" tabindex="-1">
+    <ul class="tool-list">
+      <li class="card">
+        <h2 class="tool-title"><a class="tool-link" href="/what-if-i-held/">What If I Held</a></h2>
+        <p>Pick a coin, a buy date and an amount. See what it is worth today and the worst drop it sat through.</p>
+      </li>
+      <li class="card">
+        <h2 class="tool-title"><a class="tool-link" href="/calculator/">Calculators</a></h2>
+        <p>DCA plan, break-even after fees, and drawdown recovery. Arithmetic on the numbers you type.</p>
+      </li>
+      <li class="card">
+        <h2 class="tool-title"><a class="tool-link" href="/lab/">Lab</a></h2>
+        {SHIPPED.length === 0 ? (
+          <p>Small experiments on the same price history. None live yet.</p>
+        ) : (
+          <ul class="lab-list">{SHIPPED.map((e) => <li><a href={e.href}>{e.title}</a></li>)}</ul>
+        )}
+      </li>
+    </ul>
   </main>
-  <Footer />
+  <Footer variant="data" />
   <script>
-    import "../scripts/main.ts";
+    import "../scripts/hub.ts";
   </script>
 </Base>

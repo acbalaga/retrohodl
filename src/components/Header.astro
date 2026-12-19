@@ -4,18 +4,30 @@ import Disclaimer from "./Disclaimer.astro";
 interface Props {
   /** false on the 404 page, which has its own h1 */
   wordmarkIsH1?: boolean;
+  /** which nav item is current */
+  current?: "hub" | "what-if" | "calculator" | "lab";
+  /** the hub has its own large h1, so inner pages keep the wordmark as a paragraph */
+  tagline?: string;
 }
-const { wordmarkIsH1 = true } = Astro.props;
+const { wordmarkIsH1 = true, current = "hub", tagline = "Hindsight tools for crypto." } = Astro.props;
 const Tag = wordmarkIsH1 ? "h1" : "p";
+const nav = [
+  { id: "what-if", href: "/what-if-i-held/", label: "What If I Held" },
+  { id: "calculator", href: "/calculator/", label: "Calculators" },
+  { id: "lab", href: "/lab/", label: "Lab" },
+] as const;
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand">
-      <Tag class="wordmark glow">RetroHODL<span class="cursor" aria-hidden="true">█</span></Tag>
-      <p class="tagline">Plain arithmetic on your own numbers.</p>
+      <Tag class="wordmark glow"><a href="/" class="wordmark-link">RetroHODL<span class="cursor" aria-hidden="true">█</span></a></Tag>
+      <p class="tagline">{tagline}</p>
       <Disclaimer />
     </div>
     <button id="crt-toggle" class="btn btn-ghost" type="button" aria-pressed="true">CRT effects</button>
   </div>
+  <nav class="container site-nav" aria-label="Site">
+    {nav.map((n) => <a href={n.href} aria-current={current === n.id ? "page" : undefined}>{n.label}</a>)}
+  </nav>
 </header>

@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
@@ -9,6 +9,18 @@
 
 /
   Cache-Control: no-cache
+
+/calculator/
+  Cache-Control: no-cache
+
+/what-if-i-held/
+  Cache-Control: no-cache
+
+/lab/
+  Cache-Control: no-cache
+
+/data/prices/*
+  Cache-Control: public, max-age=3600
 
 /index.html
   Cache-Control: no-cache

@@ -1,0 +1,76 @@
+---
+import Field from "./Field.astro";
+import HowCalculated from "./HowCalculated.astro";
+import { COIN_IDS, COIN_LABEL } from "../lib/coins";
+
+const how = [
+  "Coins bought = amount / close on the buy date",
+  "Value today = coins x latest close",
+  "Gain = value today - amount. Multiple = value today / amount",
+  "Peak = highest daily value from the buy date on",
+  "Max drawdown = largest fall from a running high, with days counted peak to trough",
+  "No fees, slippage, tax or staking yield. One buy, held.",
+];
+---
+
+<div class="panel-head">
+  <h2 class="panel-title glow">What If I Held</h2>
+  <p class="panel-intro">Pick a coin, a buy date and an amount. See what that position is worth today, and the worst drop it sat through.</p>
+</div>
+<p id="wi-notice" class="notice" hidden>
+  <span>Some values in this link could not be read and were reset to defaults.</span>
+  <button id="wi-notice-dismiss" class="btn btn-text" type="button">Dismiss</button>
+</p>
+<div class="panel-grid">
+  <form class="card" id="wi-form" novalidate>
+    <div class="fields">
+      <div class="field">
+        <label for="wi-coin">Coin</label>
+        <select id="wi-coin">
+          {COIN_IDS.map((c) => <option value={c}>{COIN_LABEL[c]}</option>)}
+        </select>
+      </div>
+      <div class="field" data-field="wi-date">
+        <label for="wi-date">Buy date</label>
+        <input id="wi-date" type="date" aria-describedby="wi-date-hint wi-date-error" />
+        <p class="hint" id="wi-date-hint"></p>
+        <p class="error" id="wi-date-error" hidden></p>
+      </div>
+      <Field id="wi-usd" label="Amount (USD)" prefix="$" hint="1 to 1,000,000." />
+    </div>
+    <div class="card-actions">
+      <button id="wi-copy" class="btn" type="button">Copy link</button>
+      <span id="wi-status" class="status-text" role="status"></span>
+    </div>
+  </form>
+
+  <div class="card">
+    <div class="results" id="wi-results">
+      <div data-state="empty" class="result-empty"><span id="wi-empty-text">Pick a buy date to see the result.</span></div>
+      <div data-state="invalid" class="result-invalid" hidden><span id="wi-invalid-text"></span></div>
+      <div data-state="ok" hidden>
+        <p class="snap-note" id="wi-snap" hidden></p>
+        <div class="headline">
+          <p class="headline-label">Value today</p>
+          <p class="headline-value" id="wi-value"></p>
+          <p class="headline-sub" id="wi-gain"></p>
+        </div>
+        <dl class="stats">
+          <div class="stat"><dt>Multiple</dt><dd id="wi-multiple"></dd></div>
+          <div class="stat"><dt>Coins bought</dt><dd id="wi-coins"></dd></div>
+          <div class="stat"><dt>Buy close</dt><dd id="wi-buy"></dd></div>
+          <div class="stat"><dt>Latest close</dt><dd id="wi-now"></dd></div>
+          <div class="stat"><dt>Peak value</dt><dd id="wi-peak"></dd></div>
+          <div class="stat"><dt>Max drawdown</dt><dd id="wi-dd"></dd></div>
+        </dl>
+        <figure class="chart">
+          <svg id="wi-chart" viewBox="0 0 640 260" role="img" aria-labelledby="wi-chart-title" preserveAspectRatio="xMidYMid meet"></svg>
+          <figcaption id="wi-chart-title" class="muted"></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="muted data-note">Prices are daily closes at 00:00 UTC. <span id="wi-asof"></span></p>
+    <HowCalculated lines={how} />
+  </div>
+</div>
+<p class="sr-only" id="wi-live" aria-live="polite"></p>

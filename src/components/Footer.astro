@@ -1,8 +1,26 @@
+---
+interface Props {
+  /** "calculator" shows the no-prices privacy copy; "data" shows the price attribution */
+  variant?: "calculator" | "data" | "plain";
+}
+const { variant = "plain" } = Astro.props;
+// TODO(spec): replace with the exact Porkbun listing URL for retrohodl.xyz.
+const SALE_URL = "https://porkbun.com/checkout/search?q=retrohodl.xyz";
+---
+
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-text">
-      RetroHODL is a calculator. It does arithmetic on the numbers you type in. It does not know market prices, does not predict anything, and is not financial, investment, tax, or legal advice. Check the results before you rely on them. Your inputs stay in your browser and are not sent or stored anywhere. If you copy a share link, the numbers you entered are part of that link.
-    </p>
-    <p class="footer-meta">© 2026 RetroHODL · <a href="/licenses/fonts.txt">Font licenses</a></p>
+    <p class="footer-text"><strong>Hindsight is free. This is not financial advice.</strong></p>
+    {variant === "calculator" && (
+      <p class="footer-text">
+        This calculator does arithmetic on the numbers you type in. It does not know market prices, does not predict anything, and is not financial, investment, tax, or legal advice. Check the results before you rely on them. Your inputs stay in your browser and are not sent or stored anywhere. If you copy a share link, the numbers you entered are part of that link.
+      </p>
+    )}
+    {variant === "data" && (
+      <p class="footer-text">
+        Prices are daily USD closes at 00:00 UTC from Bitstamp exchange data, joined by a daily update. They explain the past only. Results are arithmetic on those closes, with no fees, slippage or tax. Your inputs stay in your browser and are not stored. If you copy a share link, the values you chose are part of that link. Page visits are counted with Cloudflare Web Analytics, which sets no cookies.
+      </p>
+    )}
+    <p class="footer-meta">© 2026 RetroHODL · <a href="/licenses/fonts.txt">Font licenses</a> · <a href={SALE_URL} rel="noopener">This domain is for sale</a></p>
   </div>
 </footer>

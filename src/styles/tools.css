@@ -1,0 +1,41 @@
+/* Hub, nav, and What If I Held */
+.wordmark-link { color: inherit; text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-3); }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-input); border-radius: var(--radius-md);
+  color: var(--color-text-muted); font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+}
+.site-nav a:hover { border-color: var(--color-amber-dim); color: var(--color-text); }
+.site-nav a[aria-current="page"] { background: var(--color-surface-2); border-color: var(--color-amber); color: var(--color-amber); }
+
+.tool-list { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; }
+@media (min-width: 900px) { .tool-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tool-title { font-family: var(--font-display); font-size: var(--fs-xl); margin-bottom: var(--space-2); }
+.tool-link { color: var(--color-amber); text-underline-offset: 4px; }
+.tool-link:hover { color: var(--color-text); }
+.tool-list p { color: var(--color-text-muted); }
+.lab-list { list-style: disc; padding-left: var(--space-5); color: var(--color-text-muted); }
+
+input[type="date"] {
+  width: 100%; min-height: var(--tap-min); padding: 0 var(--space-3);
+  background: var(--color-input-bg); color: var(--color-text); color-scheme: dark;
+  border: 1px solid var(--color-border-input); border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: var(--fs-base);
+}
+input[type="date"]:hover { border-color: var(--color-amber-dim); }
+.has-error input[type="date"] { border-color: var(--color-neg); }
+select { width: 100%; }
+.status-text { color: var(--color-text-muted); font-size: var(--fs-sm); align-self: center; }
+.snap-note { color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: var(--space-3); }
+.data-note { margin-top: var(--space-4); }
+
+.chart { margin: var(--space-4) 0 0; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart figcaption { margin-top: var(--space-2); }
+.chart-grid { stroke: var(--color-border); stroke-width: 1; }
+.chart-cost { stroke: var(--color-text-faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.chart-line { fill: none; stroke: var(--color-amber); stroke-width: 2; stroke-linejoin: round; }
+.chart-tick { fill: var(--color-text-muted); font-family: var(--font-mono); font-size: 11px; }
+.chart-peak { fill: var(--color-green); stroke: var(--color-bg); stroke-width: 2; }
+.chart-peak-label { fill: var(--color-green); font-family: var(--font-mono); font-size: 12px; }
