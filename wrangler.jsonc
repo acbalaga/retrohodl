@@ -1,11 +1,18 @@
 {
-  // Cloudflare Pages project config. Pages reads this file for bindings and local dev.
   "name": "retrohodl",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  "pages_build_output_dir": "./dist",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the API goes through the Worker; pages and data files are served straight from assets.
+    "run_worker_first": ["/api/*"]
+  },
+  // Daily at 01:20 UTC, after the 00:00 UTC candle has closed.
+  "triggers": { "crons": ["20 1 * * *"] },
   "kv_namespaces": [
-    // Replace the id with the namespace id from `npx wrangler kv namespace create PRICES_KV`.
-    // The cron Worker in workers/price-cron writes to the same namespace.
+    // Replace the id with the output of `npx wrangler kv namespace create PRICES_KV`.
     { "binding": "PRICES_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
   ]
 }
