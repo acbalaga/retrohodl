@@ -127,8 +127,7 @@ Prices are daily USD closes from the [Bitstamp public API](https://www.bitstamp.
 
 `GET /api/prices?coin=btc` returns `{ coin, start, closes, asOf }`. It joins the committed history with recent closes from KV and is cached at the edge for 6 hours. If the cron stops, the last good series keeps serving and the page shows its "Data as of" date.
 
-> [!IMPORTANT]
-> KV keeps only the newest 30 closes per coin. Run `node scripts/backfill.mjs`, commit the result and redeploy at least every 30 days. Past that, the API fills the gap by repeating the last known close.
+The cron re-reads the last 90 days on each run and keeps every close, so the committed history needs no routine refresh. If the cron is down for longer than that, run `node scripts/backfill.mjs`, commit the result and redeploy.
 
 <details>
 <summary><strong>Why Bitstamp, and what was left out</strong></summary>

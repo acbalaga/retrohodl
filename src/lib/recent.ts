@@ -1,13 +1,12 @@
 import { parseDay } from "./series";
 
-export const RECENT_KEEP_DAYS = 30;
-
 export interface OhlcRow { timestamp: string; close: string }
 
 /**
  * Fold Bitstamp daily candles into the stored map of recent closes.
  * Today's candle is still open, so only days strictly before `nowMs`'s UTC day are kept.
- * Keeps the newest RECENT_KEEP_DAYS entries. Bad rows are skipped.
+ * Every past close is kept, so the series has no gap however old the backfill gets
+ * (about 10 KB per coin per year; a KV value can hold 25 MB). Bad rows are skipped.
  */
 export function foldRecent(
   existing: Record<string, number> | null,
@@ -23,7 +22,5 @@ export function foldRecent(
     const day = new Date(ms).toISOString().slice(0, 10);
     if (parseDay(day) !== null) out[day] = close;
   }
-  const keys = Object.keys(out).sort();
-  for (const k of keys.slice(0, Math.max(0, keys.length - RECENT_KEEP_DAYS))) delete out[k];
   return out;
 }

@@ -120,8 +120,16 @@ describe("foldRecent", () => {
     ], now);
     expect(out).toEqual({ "2026-12-17": 1, "2026-12-18": 2, "2026-12-19": 3 });
   });
-  it("keeps only the newest 30 days", () => {
-    const rows = Array.from({ length: 40 }, (_, i) => ({ timestamp: String((Date.parse("2026-11-01T00:00:00Z") / 1000) + i * 86400), close: "1" }));
-    expect(Object.keys(foldRecent(null, rows, now))).toHaveLength(30);
+  it("keeps every close over many daily runs, so an old backfill leaves no gap", () => {
+    const start = Date.parse("2026-01-01T00:00:00Z") / 1000;
+    const candle = (day: number) => ({ timestamp: String(start + day * 86400), close: String(100 + day) });
+    let stored: Record<string, number> | null = null;
+    // backfill covers day 0 only; the cron then runs daily for 400 days, seeing the last 7 candles
+    for (let today = 1; today <= 400; today++) {
+      const rows = Array.from({ length: 7 }, (_, i) => candle(today - i)).filter((r) => Number(r.timestamp) >= start);
+      stored = foldRecent(stored, rows, (start + today * 86400 + 4800) * 1000);
+    }
+    const s = mergeSeries("btc", "2026-01-01", [100], stored!);
+    expect(s.closes).toEqual(Array.from({ length: 400 }, (_, i) => 100 + i));
   });
 });
