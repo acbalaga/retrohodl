@@ -2,13 +2,11 @@
 
 One Cloudflare **Worker** named `retrohodl` does everything: it serves `dist/` as static assets, answers `GET /api/prices`, and runs the daily price cron. Config is `wrangler.jsonc`; the Worker code is `worker/index.ts`.
 
-## 1. KV namespace (once)
+## 1. KV namespace (automatic)
 
-```bash
-npx wrangler kv namespace create PRICES_KV
-```
+Nothing to create by hand. `wrangler.jsonc` declares the `PRICES_KV` binding without an id, so the first `wrangler deploy` (4.45.0 or later) creates the namespace and links it to the Worker. Later deploys keep using it. The id is visible in the dashboard and is not written back to the repo.
 
-Put the returned id in `wrangler.jsonc`, replacing `REPLACE_WITH_KV_NAMESPACE_ID`, and commit. Without a real id the deploy fails.
+To use an existing namespace instead, add its `"id"` to the binding.
 
 ## 2. Workers Builds project
 
@@ -72,7 +70,7 @@ curl -s "https://retrohodl.xyz/api/prices?coin=btc" | head -c 120
 | Symptom | Cause and fix |
 |---|---|
 | Build fails at **Cloning** | The configured branch was deleted, or Root directory is set to a branch name. Set branch to `main`, Root to `/` |
-| Build passes, **Deploy** step fails | `wrangler.jsonc` is missing from the branch, or `REPLACE_WITH_KV_NAMESPACE_ID` is still in it |
+| Build passes, **Deploy** step fails | `wrangler.jsonc` is missing from the branch, a KV `id` in it does not exist on the account, or the build's API token cannot create KV namespaces. The build log names which |
 | Build fails with an engine or version error | `NODE_VERSION` is not set. Set it to `22.23.4` for Production and Preview |
 | Page loads unstyled; CSS and JS return `307` or `404` | The domain is partly answered by another server (leftover DNS records, registrar parking, or a Worker Route matching only `/`). Remove the old records and use a Custom domain |
 | `/api/prices` returns the backfill only, `asOf` stuck | KV binding wrong or the cron is failing. Check Worker logs for `price cron failures` |
