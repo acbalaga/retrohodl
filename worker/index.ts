@@ -1,7 +1,7 @@
 // One Worker for the whole site.
 //  - fetch: GET /api/prices?coin=btc -> { coin, start, closes[], asOf }. Everything else is static assets
 //    (served directly by the assets layer; run_worker_first only routes /api/* here).
-//  - scheduled: daily cron folds the last few Bitstamp closes into KV. No API key.
+//  - scheduled: daily cron folds the last 90 days of Bitstamp closes into KV and keeps them all. No API key.
 // If the cron stops, the last good series keeps serving and the page shows "Data as of".
 import { COIN_IDS, isCoinId } from "../src/lib/coins";
 import { foldRecent, type OhlcRow } from "../src/lib/recent";
@@ -49,8 +49,9 @@ async function prices(url: URL, env: Env, ctx: ExecCtx): Promise<Response> {
   return res;
 }
 
+// 90 days per run, so the cron can be down for up to about three months without losing a close.
 async function fetchRows(pair: string): Promise<OhlcRow[]> {
-  const res = await fetch(`https://www.bitstamp.net/api/v2/ohlc/${pair}/?step=86400&limit=7`);
+  const res = await fetch(`https://www.bitstamp.net/api/v2/ohlc/${pair}/?step=86400&limit=90`);
   if (!res.ok) throw new Error(`${pair}: HTTP ${res.status}`);
   const body = (await res.json()) as { data?: { ohlc?: OhlcRow[] } };
   return body.data?.ohlc ?? [];
